@@ -2,11 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Flappy Alien v2</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { width: 100%; height: 100%; overflow: hidden; background: #000; display: flex; justify-content: center; align-items: center; }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; display: flex; justify-content: center; align-items: center; touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 canvas { display: block; cursor: pointer; touch-action: none; }
 </style>
 </head>
@@ -31,10 +33,10 @@ function resize() {
   const ratio = W / H;
   let cw, ch;
   if (ww / wh > ratio) {
-    ch = Math.min(wh, 900);
+    ch = wh;
     cw = ch * ratio;
   } else {
-    cw = Math.min(ww, 500);
+    cw = ww;
     ch = cw / ratio;
   }
   const dpr = window.devicePixelRatio || 1;
@@ -82,30 +84,30 @@ function getLevel(score) {
 // =============================================
 const SKINS = [
   { id: "classic", name: "Alien Classic", price: 0 },
-  { id: "robot",   name: "Alien Robot",   price: 50 },
-  { id: "ninja",   name: "Alien Ninja",   price: 100 },
-  { id: "zombie",  name: "Alien Zombie",  price: 150 },
-  { id: "cat",     name: "Chat Cosmique", price: 200 },
-  { id: "golden",  name: "Alien Doré",    price: 500 },
-  { id: "rainbow", name: "Alien Rainbow", price: 1000 },
-  { id: "ghost",   name: "Alien Fantôme", price: 300 }
+  { id: "robot",   name: "Alien Robot",   price: 100 },
+  { id: "ninja",   name: "Alien Ninja",   price: 250 },
+  { id: "zombie",  name: "Alien Zombie",  price: 400 },
+  { id: "cat",     name: "Chat Cosmique", price: 600 },
+  { id: "golden",  name: "Alien Doré",    price: 1500 },
+  { id: "rainbow", name: "Alien Rainbow", price: 3000 },
+  { id: "ghost",   name: "Alien Fantôme", price: 800 }
 ];
 const TRAILS = [
   { id: "std",     name: "Standard",    price: 0,   colors: ["#ffffff"] },
-  { id: "flames",  name: "Flammes",     price: 75,  colors: ["#ff4444","#ff8800","#ffff00"] },
-  { id: "neon",    name: "Néon",        price: 100, colors: ["#00ffff","#00aaff"] },
-  { id: "rainbow", name: "Arc-en-ciel", price: 200, colors: ["#ff0000","#ff8800","#ffff00","#00ff00","#00ffff","#0000ff","#ff00ff"] },
-  { id: "stars",   name: "Étoiles",     price: 150, colors: ["#ffff00","#ffffff","#ffffaa"] },
-  { id: "pixel",   name: "Pixel",       price: 250, colors: ["#00ff00","#00aa00"] },
-  { id: "galaxy",  name: "Galaxie",     price: 400, colors: ["#8800ff","#4400aa","#6600ff"] }
+  { id: "flames",  name: "Flammes",     price: 150, colors: ["#ff4444","#ff8800","#ffff00"] },
+  { id: "neon",    name: "Néon",        price: 250, colors: ["#00ffff","#00aaff"] },
+  { id: "rainbow", name: "Arc-en-ciel", price: 500, colors: ["#ff0000","#ff8800","#ffff00","#00ff00","#00ffff","#0000ff","#ff00ff"] },
+  { id: "stars",   name: "Étoiles",     price: 350, colors: ["#ffff00","#ffffff","#ffffaa"] },
+  { id: "pixel",   name: "Pixel",       price: 600, colors: ["#00ff00","#00aa00"] },
+  { id: "galaxy",  name: "Galaxie",     price: 1000, colors: ["#8800ff","#4400aa","#6600ff"] }
 ];
 const BG_THEMES = [
   { id: "classic", name: "Espace Classic", price: 0,   bg1: "#0a0a2e", bg2: "#000005", starCol: "#ffffff", gndCol: "#4a3728" },
-  { id: "nebula",  name: "Nébuleuse",      price: 150, bg1: "#2a0a3e", bg2: "#1a0028", starCol: "#ffaaff", gndCol: "#3a2848" },
-  { id: "lava",    name: "Planète Lave",   price: 200, bg1: "#3a0a0a", bg2: "#1a0000", starCol: "#ffaa00", gndCol: "#5a2a0a" },
-  { id: "ocean",   name: "Océan Spatial",  price: 200, bg1: "#0a1a3e", bg2: "#001028", starCol: "#00ffff", gndCol: "#1a3a4a" },
-  { id: "void",    name: "Void",           price: 300, bg1: "#080808", bg2: "#000000", starCol: "#555555", gndCol: "#1a1a1a" },
-  { id: "synth",   name: "Synthwave",      price: 400, bg1: "#1a0a3e", bg2: "#2a0828", starCol: "#ff00ff", gndCol: "#2a0a3a" }
+  { id: "nebula",  name: "Nébuleuse",      price: 350, bg1: "#2a0a3e", bg2: "#1a0028", starCol: "#ffaaff", gndCol: "#3a2848" },
+  { id: "lava",    name: "Planète Lave",   price: 500, bg1: "#3a0a0a", bg2: "#1a0000", starCol: "#ffaa00", gndCol: "#5a2a0a" },
+  { id: "ocean",   name: "Océan Spatial",  price: 500, bg1: "#0a1a3e", bg2: "#001028", starCol: "#00ffff", gndCol: "#1a3a4a" },
+  { id: "void",    name: "Void",           price: 750, bg1: "#080808", bg2: "#000000", starCol: "#555555", gndCol: "#1a1a1a" },
+  { id: "synth",   name: "Synthwave",      price: 1200, bg1: "#1a0a3e", bg2: "#2a0828", starCol: "#ff00ff", gndCol: "#2a0a3a" }
 ];
 
 // =============================================
@@ -123,20 +125,20 @@ const PU_TYPES = [
 // CHALLENGES
 // =============================================
 const CHALLENGE_POOL = [
-  { id: "s15",  text: "Score >= 15",                 reward: 10, check: g => g.score >= 15 },
-  { id: "s30",  text: "Score >= 30",                 reward: 20, check: g => g.score >= 30 },
-  { id: "s50",  text: "Score >= 50",                 reward: 30, check: g => g.score >= 50 },
-  { id: "l3",   text: "Atteins niveau 3",            reward: 15, check: g => g.levelReached >= 3 },
-  { id: "l4",   text: "Atteins niveau 4",            reward: 25, check: g => g.levelReached >= 4 },
-  { id: "c20",  text: "20 cristaux en 1 partie",     reward: 15, check: g => g.crystalsGame >= 20 },
-  { id: "nm3",  text: "3 near-miss en 1 partie",     reward: 10, check: g => g.nearMissGame >= 3 },
-  { id: "pf1",  text: "1 PERFECT! near-miss",        reward: 15, check: g => g.perfectGame >= 1 },
-  { id: "pu2",  text: "2 power-ups en 1 partie",     reward: 10, check: g => g.powerupsGame >= 2 },
-  { id: "co5",  text: "Combo x5",                    reward: 15, check: g => g.maxCombo >= 5 },
-  { id: "g5",   text: "Joue 5 parties aujourdhui",   reward: 10, check: g => g.gamesToday >= 5 },
-  { id: "g10",  text: "Joue 10 parties aujourdhui",  reward: 20, check: g => g.gamesToday >= 10 },
-  { id: "nc",   text: "Score >= 10 sans cristal",    reward: 20, check: g => g.score >= 10 && g.crystalsGame === 0 },
-  { id: "br",   text: "Bats ton record",             reward: 30, check: g => g.newRecord }
+  { id: "s15",  text: "Score >= 15",                 reward: 5,  check: g => g.score >= 15 },
+  { id: "s30",  text: "Score >= 30",                 reward: 10, check: g => g.score >= 30 },
+  { id: "s50",  text: "Score >= 50",                 reward: 15, check: g => g.score >= 50 },
+  { id: "l3",   text: "Atteins niveau 3",            reward: 8,  check: g => g.levelReached >= 3 },
+  { id: "l4",   text: "Atteins niveau 4",            reward: 12, check: g => g.levelReached >= 4 },
+  { id: "c20",  text: "20 cristaux en 1 partie",     reward: 8,  check: g => g.crystalsGame >= 20 },
+  { id: "nm3",  text: "3 near-miss en 1 partie",     reward: 5,  check: g => g.nearMissGame >= 3 },
+  { id: "pf1",  text: "1 PERFECT! near-miss",        reward: 8,  check: g => g.perfectGame >= 1 },
+  { id: "pu2",  text: "2 power-ups en 1 partie",     reward: 5,  check: g => g.powerupsGame >= 2 },
+  { id: "co5",  text: "Combo x5",                    reward: 8,  check: g => g.maxCombo >= 5 },
+  { id: "g5",   text: "Joue 5 parties aujourdhui",   reward: 5,  check: g => g.gamesToday >= 5 },
+  { id: "g10",  text: "Joue 10 parties aujourdhui",  reward: 10, check: g => g.gamesToday >= 10 },
+  { id: "nc",   text: "Score >= 10 sans cristal",    reward: 10, check: g => g.score >= 10 && g.crystalsGame === 0 },
+  { id: "br",   text: "Bats ton record",             reward: 15, check: g => g.newRecord }
 ];
 
 // =============================================
@@ -285,10 +287,10 @@ let sessionStreak = 0;
 function getStreakMul() {
   const s = sessionStreak;
   if (s <= 1) return 1;
-  if (s === 2) return 1.5;
-  if (s === 3) return 2;
-  if (s === 4) return 2.5;
-  return 3;
+  if (s === 2) return 1.1;
+  if (s === 3) return 1.2;
+  if (s === 4) return 1.3;
+  return 1.5;
 }
 
 // =============================================
@@ -573,8 +575,8 @@ function spawnObstacle() {
     oscAmp: lv.oscAmp, oscSpd: lv.oscSpd
   });
 
-  // Crystal (~33%)
-  if (game.crystalRain > 0 || Math.random() < 0.33) {
+  // Crystal (~20%)
+  if (game.crystalRain > 0 || Math.random() < 0.20) {
     const rare = Math.random() < 0.1;
     const inGap = Math.random() < 0.7;
     let cy;
@@ -682,9 +684,8 @@ function checkNearMiss() {
 
     if (nearTop && nearBot) {
       obs.nearMissed = true;
-      let bonus = 3;
+      let bonus = 2;
       if (game.activePU && game.activePU.id === "double") bonus *= 2;
-      bonus *= Math.max(1, game.combo);
       game.crystalsGame += bonus;
       game.perfectGame++;
       game.nearMissGame++;
@@ -695,13 +696,9 @@ function checkNearMiss() {
       sfxPerfect();
     } else if (nearTop || nearBot) {
       obs.nearMissed = true;
-      let bonus = 1;
-      if (game.activePU && game.activePU.id === "double") bonus *= 2;
-      bonus *= Math.max(1, game.combo);
-      game.crystalsGame += bonus;
       game.nearMissGame++;
       stats.totalNM++;
-      addFloatText(game.ax + 25, game.ay - 20, "CLOSE! +" + bonus, "#ffff00", 13);
+      addFloatText(game.ax + 25, game.ay - 20, "CLOSE!", "#ffff00", 13);
       sfxNearMiss();
     }
   }
@@ -784,6 +781,8 @@ function update(dt) {
       game.combo = Math.min(5, game.combo + 1);
       if (game.combo > game.maxCombo) game.maxCombo = game.combo;
       stats.totalObs++;
+      // Save periodically (every 5 obstacles)
+      if (stats.totalObs % 5 === 0) saveStats();
       sfxDing();
 
       // Level check
@@ -821,9 +820,8 @@ function update(dt) {
     const dx = game.ax - c.x, dy = game.ay - c.y;
     if (Math.sqrt(dx * dx + dy * dy) < 18) {
       game.noCrystals = false;
-      let val = c.rare ? 5 : 1;
+      let val = c.rare ? 3 : 1;
       if (game.activePU && game.activePU.id === "double") val *= 2;
-      val *= Math.max(1, game.combo);
       game.crystalsGame += val;
       if (c.rare) { stats.totalRare++; daily.rareToday++; sfxRare(); addBurst(c.x, c.y, 12, "#aa00ff"); }
       else { sfxCrystal(); addBurst(c.x, c.y, 8, "#ffdd00"); }
@@ -966,8 +964,8 @@ function onGameOver() {
   }
   if (daily.done.length >= 3 && !daily.superBonus) {
     daily.superBonus = true;
-    stats.crystals += 25;
-    stats.totalCry += 25;
+    stats.crystals += 10;
+    stats.totalCry += 10;
     stats.dailyAllDone = true;
   }
 
@@ -1565,7 +1563,7 @@ function drawDailyPanel(sy) {
     ctx.fillStyle = "#ffdd00";
     ctx.font = "bold 10px monospace";
     ctx.textAlign = "center";
-    ctx.fillText("SUPER BONUS +25!", W / 2, sy + 88);
+    ctx.fillText("SUPER BONUS +10!", W / 2, sy + 88);
   }
 }
 
@@ -2027,6 +2025,72 @@ function handleShopClick(mx, my) {
     }
   }
 }
+
+// --- TOUCH SUPPORT ---
+canvas.addEventListener("touchstart", function (e) {
+  e.preventDefault();
+  initAudio();
+  if (!e.touches.length) return;
+  const touch = e.touches[0];
+  const rect = canvas.getBoundingClientRect();
+  const mx = (touch.clientX - rect.left) / scaleFactor;
+  const my = (touch.clientY - rect.top) / scaleFactor;
+
+  // Mute
+  if (mx > W - 50 && my < 35) { toggleMute(); return; }
+
+  switch (game.screen) {
+    case SCREEN.TITLE: {
+      const by = 400;
+      if (hitButton(mx, my, W / 2, by, 150, 38)) { startNewGame(); return; }
+      if (hitButton(mx, my, W / 2 - 65, by + 50, 110, 28)) { game.screen = SCREEN.SHOP; game.shopScroll = 0; sfxClick(); return; }
+      if (hitButton(mx, my, W / 2 + 65, by + 50, 110, 28)) { game.screen = SCREEN.MISSIONS; game.missScroll = 0; sfxClick(); return; }
+      if (hitButton(mx, my, W / 2 - 65, by + 85, 110, 28)) { game.screen = SCREEN.BADGES; sfxClick(); return; }
+      if (hitButton(mx, my, W / 2 + 65, by + 85, 110, 28)) { game.screen = SCREEN.STATS; sfxClick(); return; }
+      // Tap anywhere else on title = start
+      if (my > 300) { startNewGame(); return; }
+      break;
+    }
+    case SCREEN.PLAY: {
+      doFlap();
+      break;
+    }
+    case SCREEN.OVER: {
+      if (hitButton(mx, my, W / 2, game.goReplayY, 140, 35)) { startNewGame(); return; }
+      if (hitButton(mx, my, W / 2, game.goHomeY, 110, 28)) { game.screen = SCREEN.TITLE; sfxClick(); return; }
+      break;
+    }
+    case SCREEN.SHOP: {
+      handleShopClick(mx, my);
+      break;
+    }
+    case SCREEN.MISSIONS:
+    case SCREEN.BADGES:
+    case SCREEN.STATS: {
+      if (hitButton(mx, my, W / 2, H - 28, 110, 26)) { game.screen = SCREEN.TITLE; sfxClick(); }
+      break;
+    }
+  }
+}, { passive: false });
+
+// Touch scroll for shop/missions
+let touchStartY = 0;
+canvas.addEventListener("touchmove", function (e) {
+  e.preventDefault();
+  if (!e.touches.length) return;
+  const touch = e.touches[0];
+  const rect = canvas.getBoundingClientRect();
+  const my = (touch.clientY - rect.left) / scaleFactor;
+  const dy = touchStartY - my;
+  touchStartY = my;
+  if (game.screen === SCREEN.SHOP) game.shopScroll = Math.max(0, game.shopScroll + dy * 1.5);
+  if (game.screen === SCREEN.MISSIONS) game.missScroll = Math.max(0, game.missScroll + dy * 1.5);
+}, { passive: false });
+
+canvas.addEventListener("touchend", function (e) { e.preventDefault(); }, { passive: false });
+
+// Prevent iOS bounce/zoom
+document.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
 
 canvas.addEventListener("wheel", function (e) {
   if (game.screen === SCREEN.SHOP) game.shopScroll = Math.max(0, game.shopScroll + e.deltaY * 0.5);
